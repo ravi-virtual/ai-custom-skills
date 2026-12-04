@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0",
-  "updated": "2026-11-17",
+  "version": "1.3.0",
+  "updated": "2026-12-04",
   "skills": [
     {
       "name": "mern-stack-project",
@@ -33,7 +33,7 @@
     {
       "name": "sailsjs-helper",
       "summary": "Reusable Sails.js helper with Redis-first and error-log patterns",
-      "description": "Use this skill whenever the user wants to create a Sails.js helper only \u2014 without building a full API endpoint. Triggers include: \"create a helper\", \"add a helper\", \"write a sails helper\", \"new helper function\", or when a user asks to extract logic into a reusable helper. Also trigger when the user mentions a sails helper name and wants to implement it. This skill covers helper structure, constants destructuring, Redis-first patterns, exit conventions, SQS error logging, and file/calling-name conventions. Use sailsjs-api instead when a full controller action, route, and validation is also needed.",
+      "description": "Use this skill whenever the user wants to create a Sails.js helper only — without building a full API endpoint. Triggers include: \"create a helper\", \"add a helper\", \"write a sails helper\", \"new helper function\", or when a user asks to extract logic into a reusable helper. Also trigger when the user mentions a sails helper name and wants to implement it. This skill covers helper structure, constants destructuring, Redis-first patterns, exit conventions, SQS error logging, and file/calling-name conventions. Use sailsjs-api instead when a full controller action, route, and validation is also needed.",
       "category": "Development"
     },
     {
@@ -128,6 +128,146 @@
       "summary": "Invoices with exact math and payment reminders",
       "description": "Creates correct freelance invoices and manages getting paid - invoices from time or milestones with exact rounding, discounts, tax and deposits as printable HTML or Markdown, payment terms, a reminder cadence with ready-to-send messages for early, due, overdue, final and escalation stages, handling disputes, and record keeping. Use when the user needs to bill a client, turn hours or milestones into an invoice, check invoice math, chase an unpaid invoice, write a polite or firm payment reminder, set late-fee or deposit terms, or review which invoices are outstanding. Not tax or legal advice.",
       "category": "Freelance"
+    },
+    {
+      "name": "hackathon-workflow",
+      "summary": "Run a hackathon: timed plan, roles, live board, checkpoints, freeze, submit",
+      "description": "Runs a hackathon from kickoff to submission as a time-boxed plan - prep checklist, idea and scope, scaffold and deploy in the first hours, vertical-slice building with frequent merges, feature freeze, demo polish, pitch and submission - with a generated hour-by-hour schedule, team roles, a live HACKATHON.md board and go or cut decisions at each checkpoint. Use when the user says they are in or preparing for a hackathon, game jam, buildathon or demo day, asks how to plan 24 or 48 hours, what to build first, how to split work in a team, whether to cut a feature, or what to do in the last hours before judging. Delegates to hackathon-idea-to-mvp, hackathon-mvp-scaffold and hackathon-demo-pitch.",
+      "category": "Hackathon",
+      "requires": [
+        "hackathon-idea-to-mvp",
+        "hackathon-mvp-scaffold",
+        "hackathon-demo-pitch"
+      ]
+    },
+    {
+      "name": "hackathon-idea-to-mvp",
+      "summary": "Score ideas against judging criteria and cut to a one-page MVP spec",
+      "description": "Turns a hackathon theme into one winnable idea and a buildable MVP spec - generates and scores ideas against the judging criteria with a weighted matrix, checks feasibility for the time box and team, writes the one-line pitch, the demo path, Must/Should/Mocked/Cut scope, the data model and API contract, and splits the work into vertical slices. Use when a team is choosing what to build at a hackathon, has too many ideas or too big an idea, asks what the MVP should include, how to scope for 24 or 48 hours, which features to cut, or needs a spec so frontend and backend can work in parallel. Part of hackathon-workflow.",
+      "category": "Hackathon"
+    },
+    {
+      "name": "hackathon-mvp-scaffold",
+      "summary": "Generate a tested, deploy-ready MERN MVP (optional AI endpoint) in minutes",
+      "description": "Generates a runnable, tested, deploy-ready MERN MVP in minutes for a hackathon or prototype - React 19 + Vite client with routing, API layer and loading/empty/error states; Express 5 API with health check, CRUD, validation, a standard response envelope and an in-memory store with seed data so the demo needs no database; optional AI endpoint using the Anthropic SDK with an offline mock mode; tests, CI, Render and Vercel/Netlify config and a README. Use when the user needs to start a hackathon project, spin up a full-stack prototype fast, wants a MERN starter or boilerplate, or asks how to add a new resource or an AI feature to the generated app. Follows backend-expressjs conventions; deploy with deploy-web-app.",
+      "category": "Hackathon"
+    },
+    {
+      "name": "hackathon-demo-pitch",
+      "summary": "Timed pitch script, demo plan, judge Q&A and submission text from one JSON",
+      "description": "Prepares everything judges see at a hackathon - a timed pitch script built around a live demo path, a 5 to 7 slide outline, a backup demo video plan, likely judge questions with answers, and the written submission (Devpost-style sections, README, built-with list) - generated from one project JSON with checks for timing, missing links and placeholder text. Use when the user needs to pitch or present a hackathon project, write the submission or project description, prepare a demo or demo video, rehearse for judging, answer judge Q&A, or has a few hours left and must package what they built. Part of hackathon-workflow.",
+      "category": "Hackathon"
+    },
+    {
+      "name": "git-team-workflow",
+      "summary": "Branches, Conventional Commits hook, PR template, undo recipes, changelog",
+      "description": "Sets up and runs a fast, low-conflict Git workflow for small teams and hackathons - short-lived branches off main, Conventional Commits enforced by a commit-msg hook, a pull request template with a review checklist, merge and rebase rules, conflict resolution, safe undo recipes, release tags and an automatic changelog. Use when the user asks how the team should use Git or GitHub, wants branch naming or commit message rules, a PR template or code review checklist, keeps getting merge conflicts, needs to undo a commit, reset, revert or recover lost work, or wants to tag a release and generate a changelog.",
+      "category": "Workflow"
+    },
+    {
+      "name": "js-unit-integration-testing",
+      "summary": "Vitest, Testing Library and Supertest tests, plus a test-gap report",
+      "description": "Writes and fixes fast unit and integration tests for JavaScript and TypeScript web apps - Vitest or Jest for logic, React Testing Library for components and hooks, Supertest for Express APIs, mongodb-memory-server or an in-memory repository for database tests, MSW or module mocks for network calls - plus a gap report that lists source files and Express routes with no tests. Use when the user wants to add tests to a React, Node, Express or MERN project, asks what to test, needs a test for a component, hook, reducer, controller or endpoint, has a failing or flaky unit test, wants coverage, or wants to work test-first. For browser end-to-end tests use playwright-e2e-testing; for test planning use qa-test-strategy.",
+      "category": "QA"
+    },
+    {
+      "name": "github-actions-ci",
+      "summary": "Generate a CI workflow that fits the repo; fix failing or slow runs",
+      "description": "Creates and fixes GitHub Actions CI/CD for web projects - generates a workflow that matches the repo (root, client/server folders, npm workspaces, pnpm or yarn, Python with uv or pip) running only the lint, typecheck, test and build scripts that exist, with caching, concurrency, least-privilege permissions, an optional deploy-on-main hook, branch protection guidance and a triage table for failing runs. Use when the user wants CI, GitHub Actions, automatic tests on pull requests, a deploy pipeline, caching or matrix builds, secrets in workflows, or asks why a workflow fails, is slow, or passes locally but fails in CI. For Playwright browser jobs see playwright-e2e-testing.",
+      "category": "DevOps"
+    },
+    {
+      "name": "docker-containerization",
+      "summary": "Production Dockerfiles, nginx SPA proxy and a MERN compose stack",
+      "description": "Containerizes Node.js, Express, React/Vite and MERN apps with production-grade Dockerfiles and Docker Compose - multi-stage builds, production-only dependencies, non-root user, health checks, .dockerignore, nginx serving the SPA with an /api proxy, a compose stack with MongoDB and health-gated startup - plus fixes for common Docker errors. Use when the user wants to Dockerize an app, write or review a Dockerfile or docker-compose file, run the full stack locally with one command, shrink an image, deploy a container to Render, Railway, Fly.io or a VPS, or debug a container that will not build, start, connect to the database or serve routes.",
+      "category": "DevOps"
+    },
+    {
+      "name": "deploy-web-app",
+      "summary": "Pre-deploy checks and step-by-step Vercel, Render and Atlas deploys",
+      "description": "Deploys web apps fast and safely - picks a host (Vercel or Netlify for React/Vite frontends, Render or Railway for Node/Express APIs, MongoDB Atlas for the database, or one Docker service), runs a pre-deploy check for the usual first-deploy failures (hardcoded localhost URLs, PORT not from env, committed .env, missing SPA rewrite, open CORS, missing start or build scripts, env vars not documented), then walks through env vars, CORS, health checks, custom domains, cold starts and rollback. Use when the user wants to deploy, host, publish or ship an app, put a hackathon project online, connect a frontend to a deployed API, fix a deploy that builds but fails at runtime (blank page, CORS error, 404 on refresh, cannot connect to database, app crashes on start), or set up preview deploys and rollbacks.",
+      "category": "DevOps"
+    },
+    {
+      "name": "security-audit",
+      "summary": "Scan for leaked secrets and risky code; OWASP checklist for MERN apps",
+      "description": "Audits a JavaScript or TypeScript web app (React, Node, Express, MongoDB/MERN) for security problems and fixes them - a scanner for leaked secrets and risky code (API keys, private keys, database passwords, committed .env files, NoSQL injection, eval, unsafe JWT, cookies and bcrypt settings, XSS sinks, open CORS, missing helmet or rate limiting, vulnerable dependencies via npm audit) plus an OWASP-based checklist for authentication, authorization, input validation, uploads and AI features, with a 30-minute pass for hackathons and a full review. Use when the user asks to check security, review code for vulnerabilities, harden an API before launch or demo, handle a leaked key, add authentication safely, or prepare for a security review. Not a substitute for a professional penetration test.",
+      "category": "Security"
     }
-  ]
+  ],
+  "bundles": {
+    "hackathon": {
+      "summary": "Everything for a hackathon: plan, scaffold, build, test, ship, pitch",
+      "skills": [
+        "hackathon-workflow",
+        "hackathon-idea-to-mvp",
+        "hackathon-mvp-scaffold",
+        "hackathon-demo-pitch",
+        "git-team-workflow",
+        "js-unit-integration-testing",
+        "github-actions-ci",
+        "deploy-web-app",
+        "security-audit",
+        "backend-expressjs",
+        "frontend-reactjs",
+        "debug-mern-stack-error",
+        "debug-reactjs-error",
+        "debug-expressjs-error",
+        "prompt-writing"
+      ]
+    },
+    "mern": {
+      "summary": "Build, test, debug and ship MERN apps",
+      "skills": [
+        "mern-stack-project",
+        "backend-expressjs",
+        "frontend-reactjs",
+        "debug-mern-stack-error",
+        "debug-reactjs-error",
+        "debug-expressjs-error",
+        "js-unit-integration-testing",
+        "playwright-e2e-testing",
+        "git-team-workflow",
+        "github-actions-ci",
+        "docker-containerization",
+        "deploy-web-app",
+        "security-audit"
+      ]
+    },
+    "devops": {
+      "summary": "Git workflow, CI, containers, deploys and security checks",
+      "skills": [
+        "git-team-workflow",
+        "github-actions-ci",
+        "docker-containerization",
+        "deploy-web-app",
+        "security-audit"
+      ]
+    },
+    "qa": {
+      "summary": "Test strategy, unit/integration and end-to-end testing",
+      "skills": [
+        "qa-test-strategy",
+        "js-unit-integration-testing",
+        "playwright-e2e-testing"
+      ]
+    },
+    "ai": {
+      "summary": "Prompts, agent workflows, AI pipelines and new skills",
+      "skills": [
+        "prompt-writing",
+        "agent-workflow-creator",
+        "ai-workflow-builder",
+        "skill-creator"
+      ]
+    },
+    "freelance": {
+      "summary": "Proposals, client onboarding, invoicing and follow-ups",
+      "skills": [
+        "freelance-proposal-writer",
+        "freelance-client-onboarding",
+        "freelance-invoicing-followups"
+      ]
+    }
+  }
 }

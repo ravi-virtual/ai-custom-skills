@@ -13,18 +13,38 @@ A skill is a specialized, pre-loaded instruction set that tells AI agents exactl
 
 | Skill ID | File | Trigger Patterns |
 |---|---|---|
+| `hackathon-workflow` | skills/hackathon-workflow/SKILL.md | Hackathon plan, timeline, checkpoints, feature freeze, team board |
+| `hackathon-idea-to-mvp` | skills/hackathon-idea-to-mvp/SKILL.md | Pick an idea, score ideas, MVP spec, demo path, task slices |
+| `hackathon-mvp-scaffold` | skills/hackathon-mvp-scaffold/SKILL.md | Start a hackathon project, MERN starter, optional AI endpoint |
+| `hackathon-demo-pitch` | skills/hackathon-demo-pitch/SKILL.md | Pitch script, demo video, Devpost submission, judge Q&A |
+| `mern-stack-project` | skills/mern-stack-project/SKILL.md | Plan or review a full MERN project |
 | `backend-expressjs` | skills/backend-expressjs/SKILL.md | Add API, new route, controller, Express endpoint |
 | `frontend-reactjs` | skills/frontend-reactjs/SKILL.md | React component, Redux slice, hook, Vite page |
-| `mern-stack-project` | skills/mern-stack-project/SKILL.md | Scaffold MERN, new project, full setup |
-| `agent-workflow-creator` | skills/agent-workflow-creator/SKILL.md | Design workflow, agent pipeline, automation |
+| `sailsjs-api` | skills/sailsjs-api/SKILL.md | Sails API endpoint, controller action |
+| `sailsjs-helper` | skills/sailsjs-helper/SKILL.md | Sails helper function |
+| `python-project-setup` | skills/python-project-setup/SKILL.md | New Python project, uv, ruff, pytest, mypy |
+| `git-team-workflow` | skills/git-team-workflow/SKILL.md | Branches, commits, PR template, merge conflicts, undo, changelog |
+| `js-unit-integration-testing` | skills/js-unit-integration-testing/SKILL.md | Unit, API and component tests, Vitest, Jest, Supertest, coverage gaps |
+| `qa-test-strategy` | skills/qa-test-strategy/SKILL.md | Test plan, test cases, bug report, release check |
+| `playwright-e2e-testing` | skills/playwright-e2e-testing/SKILL.md | End-to-end tests, Playwright, flaky tests |
+| `github-actions-ci` | skills/github-actions-ci/SKILL.md | CI pipeline, GitHub Actions workflow, deploy on merge |
+| `docker-containerization` | skills/docker-containerization/SKILL.md | Dockerfile, docker compose, container image |
+| `deploy-web-app` | skills/deploy-web-app/SKILL.md | Deploy to Render, Vercel, Netlify, Railway; pre-deploy check |
+| `security-audit` | skills/security-audit/SKILL.md | Security review, leaked key, harden API, OWASP checklist |
 | `debug-expressjs-error` | skills/debug-expressjs-error/SKILL.md | Express 500, middleware hang, async error |
 | `debug-reactjs-error` | skills/debug-reactjs-error/SKILL.md | Hook violation, render loop, state bug |
 | `debug-mern-stack-error` | skills/debug-mern-stack-error/SKILL.md | CORS, proxy, auth flow, full-stack bug |
 | `debug-sailsjs-error` | skills/debug-sailsjs-error/SKILL.md | Waterline error, policy block, Sails crash |
-| `sailsjs-api` | skills/sailsjs-api/SKILL.md | Sails API endpoint, controller action |
-| `sailsjs-helper` | skills/sailsjs-helper/SKILL.md | Sails helper function |
 | `prompt-writing` | skills/prompt-writing/SKILL.md | Write prompt, CO-STAR, improve prompt |
+| `agent-workflow-creator` | skills/agent-workflow-creator/SKILL.md | Design workflow, agent pipeline, automation |
+| `ai-workflow-builder` | skills/ai-workflow-builder/SKILL.md | Run a workflow spec as Python, n8n or Make |
 | `skill-creator` | skills/skill-creator/SKILL.md | Create skill, build skill, optimize skill |
+| `remotion-video-creator` | skills/remotion-video-creator/SKILL.md | Make an MP4 video with React and Remotion |
+| `freelance-proposal-writer` | skills/freelance-proposal-writer/SKILL.md | Screen job post, write proposal |
+| `freelance-client-onboarding` | skills/freelance-client-onboarding/SKILL.md | Scope of work, kickoff, change request |
+| `freelance-invoicing-followups` | skills/freelance-invoicing-followups/SKILL.md | Invoice, payment reminder |
+
+Installed copies live in `.claude/skills/<name>/SKILL.md` (project) or `~/.claude/skills/<name>/SKILL.md` (global). Bundles and rules files: see the root `README.md` and `WORKFLOW.md`.
 
 ---
 
@@ -63,6 +83,17 @@ Does it involve React/Redux frontend code?
     NO  ↓
 Does it involve both backend + frontend?
     YES → mern-stack-project skill
+    NO  ↓
+Is it a hackathon (planning, idea, scaffold, pitch)?
+    YES → hackathon-workflow (it routes to the other hackathon-* skills)
+    NO  ↓
+Does it involve tests, CI, Docker, deploys, git or security?
+    Tests        → js-unit-integration-testing / playwright-e2e-testing / qa-test-strategy
+    CI           → github-actions-ci
+    Containers   → docker-containerization
+    Deploy       → deploy-web-app
+    Git, PRs     → git-team-workflow
+    Security     → security-audit
     NO  ↓
 Does it involve debugging an error?
     Express error → debug-expressjs-error skill

@@ -4,24 +4,24 @@
 
 | Layer | Technology | Version | Purpose |
 |-------|-----------|---------|---------|
-| Database | MongoDB | 7.x | Document database |
-| Backend | Node.js | 20.x LTS | JavaScript runtime |
-| Backend Framework | Express.js | 4.x | HTTP framework |
-| Frontend | React | 18.x | UI library |
-| Frontend Build | Vite | 5.x | Build tool + dev server |
+| Database | MongoDB | 8.x | Document database |
+| Backend | Node.js | 24.x LTS | JavaScript runtime |
+| Backend Framework | Express.js | 5.x | HTTP framework |
+| Frontend | React | 19.x | UI library |
+| Frontend Build | Vite | 8.x | Build tool + dev server |
 | State Management | Redux Toolkit | 2.x | Frontend state |
 
 ---
 
 ## Backend Stack Detail
 
-### Node.js (20.x LTS)
+### Node.js (24.x LTS)
 - Runtime for Express server
 - Use `require()` / `module.exports` (CommonJS)
 - No top-level await (use async IIFE or wrap in async function)
 - Environment: `process.env` accessed ONLY in `constants.js`
 
-### Express.js (4.x)
+### Express.js (5.x)
 ```javascript
 // Middleware order (CRITICAL — never reorder)
 app.use(cors());           // 1. CORS (must be first)
@@ -38,7 +38,7 @@ app.use(notFoundHandler);  // 404
 app.use(errorHandler);     // Global error handler (4-arg, ALWAYS last)
 ```
 
-### Mongoose (8.x)
+### Mongoose (9.x)
 - ODM for MongoDB
 - Always use UUID string `_id` (not ObjectId)
 - Schema options: `{ timestamps: true, _id: false }`
@@ -100,13 +100,13 @@ const rateLimiter = rateLimit({
 
 ## Frontend Stack Detail
 
-### React (18.x)
+### React (19.x)
 - Functional components only (no class components)
 - Hooks for all state and side effects
 - StrictMode enabled in development
 - JSX files use `.jsx` extension
 
-### Vite (5.x)
+### Vite (8.x)
 ```bash
 # Dev server
 npm run dev      # http://localhost:5173
@@ -129,7 +129,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { useSelector, useDispatch } from 'react-redux';
 ```
 
-### React Router (6.x)
+### React Router (7.x)
 ```jsx
 // Setup
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';

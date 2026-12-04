@@ -13,6 +13,7 @@
  *   - every `references/...`, `scripts/...`, `assets/...` path mentioned in backticks exists
  *   - skills.json entry exists, description is in sync, category and summary present, `requires` resolve
  *   - every skills/ folder is listed in skills.json
+ *   - bundles in skills.json name existing skills; rules/ has every profile file
  */
 const fs = require('fs');
 const path = require('path');
@@ -93,6 +94,21 @@ for (const folder of folders) {
 }
 
 for (const s of manifest.skills) if (!folders.includes(s.name)) err(s.name, 'listed in skills.json but the folder does not exist');
+
+for (const [bundle, def] of Object.entries(manifest.bundles || {})) {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(bundle)) err(`bundle:${bundle}`, 'bundle name must be lowercase-with-hyphens');
+  if (!def.summary) err(`bundle:${bundle}`, 'summary is missing');
+  if (!Array.isArray(def.skills) || def.skills.length === 0) err(`bundle:${bundle}`, 'skills list is empty');
+  for (const name of def.skills || []) if (!folders.includes(name)) err(`bundle:${bundle}`, `unknown skill '${name}'`);
+}
+
+// Rule packs installed by `npx ai-custom-skills rules`: every profile file must exist.
+const rulesDir = path.join(root, 'rules');
+if (fs.existsSync(rulesDir)) {
+  for (const profile of ['hackathon', 'standard']) {
+    if (!fs.existsSync(path.join(rulesDir, `${profile}.md`))) err(`rules:${profile}`, `rules/${profile}.md is missing`);
+  }
+}
 
 if (sync) {
   manifest.updated = new Date().toISOString().slice(0, 10);
